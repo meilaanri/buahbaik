@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuahBaik | Cek Kesegaran Buah</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="badge">SDG 2 · SDG 12 · Food Waste Reduction</div>
+      <h1>BuahBaik</h1>
+      <p>
+        Unggah foto <b>apel, pisang, atau jeruk</b>. Sistem akan membantu mengklasifikasikan
+        apakah buah terlihat <b>segar</b> atau <b>busuk</b>.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="upload-area" id="dropArea">
+        <input type="file" id="imageUpload" accept="image/*" hidden />
+        <button class="upload-btn" onclick="document.getElementById('imageUpload').click()">
+          Pilih Gambar
+        </button>
+        <p>atau tarik dan letakkan gambar di sini</p>
+      </div>
+
+      <div class="preview-wrapper">
+        <img id="previewImage" alt="Preview gambar" />
+      </div>
+
+      <button id="predictButton" class="predict-btn" onclick="predictImage()" disabled>
+        Cek Kesegaran Buah
+      </button>
+
+      <div class="result-box">
+        <h2 id="result">Model sedang dimuat...</h2>
+        <p id="confidence">Mohon tunggu hingga model siap digunakan.</p>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div>
+        <h3>Tujuan</h3>
+        <p>Membantu klasifikasi awal kondisi buah berdasarkan gambar.</p>
+      </div>
+      <div>
+        <h3>Manfaat SDGs</h3>
+        <p>Mendukung pengurangan limbah makanan dan konsumsi yang lebih bertanggung jawab.</p>
+      </div>
+      <div>
+        <h3>Jenis Input</h3>
+        <p>Gunakan foto apel, pisang, atau jeruk. Gambar lain dapat menghasilkan prediksi kurang tepat.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
